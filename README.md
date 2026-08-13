@@ -24,6 +24,22 @@ Then open the URL Vite prints (usually http://localhost:5173).
 Other commands: `npm run build` (production build to `dist/`) and
 `npm run preview`.
 
+## Live site and deploying
+
+The site is public at **https://mnny123.github.io/holdfast-demo/** and the
+code lives at https://github.com/mnny123/holdfast-demo.
+
+To publish changes, commit and push to main, then run:
+
+```bash
+./deploy.sh
+```
+
+The script builds with the `/holdfast-demo/` base path, copies the app as
+`404.html` (the GitHub Pages fallback that makes deep links to product
+pages work) and force pushes `dist/` to the `gh-pages` branch, which
+GitHub Pages serves.
+
 ## The product lineup
 
 Exactly three products, each available in five colours:
