@@ -1,0 +1,6 @@
+# HoldFast Co. demo site
+# The thank you page is a post-enquiry confirmation and has no search value
+
+User-agent: *
+Allow: /
+Disallow: /thank-you
