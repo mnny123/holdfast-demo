@@ -1,0 +1,136 @@
+@import "tailwindcss";
+
+/* ------------------------------------------------------------------ */
+/* Global behaviour                                                    */
+/* ------------------------------------------------------------------ */
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Keep anchored sections clear of the sticky nav when scrolled to */
+section[id] {
+  scroll-margin-top: 5rem;
+}
+
+/* ------------------------------------------------------------------ */
+/* Scroll-reveal animation (elements get .reveal, then .is-visible     */
+/* when they enter the viewport, see components/Reveal.jsx)            */
+/* ------------------------------------------------------------------ */
+
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity 0.7s ease,
+    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* Impact bar segments grow from 0 to their share once revealed */
+.grow-bar {
+  width: 0;
+  transition: width 1.1s cubic-bezier(0.22, 1, 0.36, 1) 0.25s;
+}
+
+.is-visible .grow-bar {
+  width: var(--w);
+}
+
+/* ------------------------------------------------------------------ */
+/* Micro-interactions                                                  */
+/* ------------------------------------------------------------------ */
+
+/* Cart badge bounce, re-triggered by remounting the badge (key=count) */
+@keyframes badge-pop {
+  0% {
+    transform: scale(1);
+  }
+  40% {
+    transform: scale(1.5);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.badge-pop {
+  animation: badge-pop 0.45s ease;
+}
+
+/* Toast slide-up */
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 16px);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+
+.toast-in {
+  animation: toast-in 0.3s ease;
+}
+
+/* Modal entrance */
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    transform: scale(0.96) translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.modal-overlay {
+  animation: fade-in 0.25s ease;
+}
+
+.modal-panel {
+  animation: pop-in 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ------------------------------------------------------------------ */
+/* Reduced motion: keep everything readable, drop the movement         */
+/* ------------------------------------------------------------------ */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .reveal {
+    transition: none;
+    opacity: 1;
+    transform: none;
+  }
+
+  .grow-bar {
+    transition: none;
+    width: var(--w);
+  }
+
+  .badge-pop,
+  .toast-in,
+  .modal-overlay,
+  .modal-panel {
+    animation: none;
+  }
+}
