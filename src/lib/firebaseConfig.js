@@ -17,17 +17,17 @@
 // safe to commit publicly. Access control lives in firestore.rules.
 // ===========================================================================
 export const firebaseConfig = {
-  apiKey: 'PASTE_API_KEY',
-  authDomain: 'PASTE_PROJECT.firebaseapp.com',
-  projectId: 'PASTE_PROJECT',
-  storageBucket: 'PASTE_PROJECT.appspot.com',
-  messagingSenderId: 'PASTE_SENDER_ID',
-  appId: 'PASTE_APP_ID',
+  apiKey: 'AIzaSyBPeLgthLIy-U04UJp-6Ype34IsAKejeaU',
+  authDomain: 'hold-fast-business.firebaseapp.com',
+  projectId: 'hold-fast-business',
+  storageBucket: 'hold-fast-business.firebasestorage.app',
+  messagingSenderId: '180182627582',
+  appId: '1:180182627582:web:90be80745b8e3ce4f821af',
 }
 
 // The owner login. Only this account can manage which logins have editing
 // power. Must match the email hardcoded in firestore.rules.
-export const OWNER_EMAIL = 'owner@example.com'
+export const OWNER_EMAIL = 'mannyalt99@gmail.com'
 
 // True once a real config has been pasted in
 export const firebaseEnabled = !firebaseConfig.apiKey.startsWith('PASTE')
