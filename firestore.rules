@@ -1,0 +1,45 @@
+rules_version = '2';
+
+// Paste this into Firestore > Rules in the Firebase console.
+// IMPORTANT: replace owner@example.com with the same OWNER_EMAIL you set
+// in src/lib/firebaseConfig.js.
+//
+// The model:
+// * site/content holds the text overrides. Anyone can read (the public
+//   site needs them). Only allowlisted editors and the owner can write.
+// * site/editors holds { emails: [...] }, the allowlist. Only the owner
+//   can change it, so only the owner decides who has editing power.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isOwner() {
+      return request.auth != null
+        && request.auth.token.email == 'owner@example.com';
+    }
+
+    function isEditor() {
+      return request.auth != null && (
+        isOwner()
+        || (
+          exists(/databases/$(database)/documents/site/editors)
+          && get(/databases/$(database)/documents/site/editors)
+               .data.emails.hasAny([request.auth.token.email])
+        )
+      );
+    }
+
+    match /site/content {
+      allow read: if true;
+      allow write: if isEditor();
+    }
+
+    match /site/editors {
+      allow read: if request.auth != null;
+      allow write: if isOwner();
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

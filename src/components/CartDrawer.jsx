@@ -1,5 +1,6 @@
 import { useRef } from 'react'
 import { useCart } from '../context/CartContext'
+import { useEdit } from '../context/EditContext'
 import { formatAUD } from '../data/products'
 import { useFocusTrap, useBodyScrollLock } from '../hooks/useFocusTrap'
 import ProductImage from './ProductImage'
@@ -12,6 +13,7 @@ import ProductImage from './ProductImage'
  */
 export default function CartDrawer({ open, onClose, onCheckout, onBrowse, onOpenProduct }) {
   const { items, setQty, removeItem, count, total } = useCart()
+  const { text } = useEdit()
   const panelRef = useRef(null)
   useFocusTrap(panelRef, open, onClose)
   useBodyScrollLock(open)
@@ -93,7 +95,7 @@ export default function CartDrawer({ open, onClose, onCheckout, onBrowse, onOpen
                           onClick={() => onOpenProduct(product)}
                           className="text-left font-bold leading-tight text-orange-950 transition hover:text-orange-700 focus-visible:outline-2 focus-visible:outline-orange-600"
                         >
-                          {product.name}
+                          {text(`product-${product.id}-name`, product.name)}
                         </button>
                         <p className="mt-0.5 text-xs text-orange-950/50">
                           {color.name} · {formatAUD(product.price)} each

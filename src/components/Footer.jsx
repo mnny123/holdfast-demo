@@ -1,5 +1,7 @@
 import { BRAND, PRODUCTS } from '../data/products'
 import { LogoMark } from './Navbar'
+import { useEdit } from '../context/EditContext'
+import E from './Editable'
 
 const SOCIALS = [
   {
@@ -45,6 +47,7 @@ const SECTION_LINKS = [
  * On subpages, section links route home first via onSectionLink.
  */
 export default function Footer({ onOpenDonate, onSectionLink, onNavigate, onOpenProduct }) {
+  const { setLoginOpen } = useEdit()
   const linkClass =
     'text-sm text-orange-100/80 transition hover:text-white hover:underline focus-visible:outline-2 focus-visible:outline-amber-400'
 
@@ -65,10 +68,13 @@ export default function Footer({ onOpenDonate, onSectionLink, onNavigate, onOpen
               <LogoMark />
               <span className="text-lg font-extrabold">{BRAND.name}</span>
             </div>
-            <p className="mt-4 max-w-xs text-sm leading-relaxed text-orange-100/70">
-              Stubby holders and water bottles with a message of hope. 100% of
-              profits fund alcohol and drug recovery programs across Australia.
-            </p>
+            <E
+              k="footer-mission"
+              as="p"
+              className="mt-4 max-w-xs text-sm leading-relaxed text-orange-100/70"
+            >
+              Stubby holders and water bottles with a message of hope. 100% of profits fund alcohol and drug recovery programs across Australia.
+            </E>
             <div className="mt-5 flex gap-2">
               {SOCIALS.map((s) => (
                 <a
@@ -114,9 +120,9 @@ export default function Footer({ onOpenDonate, onSectionLink, onNavigate, onOpen
           <div>
             <h3 className="text-sm font-bold uppercase tracking-widest text-amber-400">Contact</h3>
             <ul className="mt-4 space-y-2 text-sm text-orange-100/80">
-              <li>hello@holdfast.example (placeholder)</li>
-              <li>1300 000 000 (placeholder)</li>
-              <li>123 Sunrise Street, Melbourne VIC (placeholder)</li>
+              <li><E k="footer-contact-email">hello@holdfast.example (placeholder)</E></li>
+              <li><E k="footer-contact-phone">1300 000 000 (placeholder)</E></li>
+              <li><E k="footer-contact-address">123 Sunrise Street, Melbourne VIC (placeholder)</E></li>
             </ul>
             <p className="mt-4 text-sm text-orange-100/80">
               We reply to every enquiry within two business days.
@@ -158,6 +164,16 @@ export default function Footer({ onOpenDonate, onSectionLink, onNavigate, onOpen
             className="mt-2 underline transition hover:text-white focus-visible:outline-2 focus-visible:outline-amber-400"
           >
             Privacy Policy
+          </button>
+          {/* Discreet entry to the site editor tools */}
+          <span className="mx-2 text-orange-100/20" aria-hidden="true">·</span>
+          <button
+            type="button"
+            onClick={() => setLoginOpen(true)}
+            aria-label="Site editor login"
+            className="text-orange-100/25 transition hover:text-orange-100/60 focus-visible:outline-2 focus-visible:outline-amber-400"
+          >
+            dev
           </button>
         </div>
       </div>

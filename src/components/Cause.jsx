@@ -1,5 +1,6 @@
 import Reveal from './Reveal'
 import { STATS } from '../data/products'
+import E from './Editable'
 
 // "How it works" three-step model
 const STEPS = [
@@ -42,16 +43,12 @@ export default function Cause() {
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <Reveal className="mx-auto max-w-3xl text-center">
           <p className="text-sm font-bold uppercase tracking-widest text-orange-600">Our Cause</p>
-          <h2 className="mt-3 text-3xl font-extrabold tracking-tight text-orange-950 sm:text-4xl">
+          <E k="cause-heading" as="h2" className="mt-3 text-3xl font-extrabold tracking-tight text-orange-950 sm:text-4xl">
             Merch with a mission, sold where it matters most
-          </h2>
-          <p className="mt-5 text-lg leading-relaxed text-orange-950/70">
-            Our products sit on shelves in liquor stores and grocery stores at
-            the exact moment of choice. Each one carries a message of hope and
-            each sale quietly funds the services that help people struggling
-            with alcohol and drug addiction rebuild their lives. We keep zero
-            profit. Recovery keeps all of it.
-          </p>
+          </E>
+          <E k="cause-intro" as="p" className="mt-5 text-lg leading-relaxed text-orange-950/70">
+            Our products sit on shelves in liquor stores and grocery stores at the exact moment of choice. Each one carries a message of hope and each sale quietly funds the services that help people struggling with alcohol and drug addiction rebuild their lives. We keep zero profit. Recovery keeps all of it.
+          </E>
         </Reveal>
 
         {/* Impact stat cards (placeholder numbers) */}
@@ -62,8 +59,8 @@ export default function Cause() {
               delay={i * 90}
               className="rounded-3xl border border-orange-100 bg-gradient-to-b from-amber-50 to-white p-6 text-center shadow-sm transition hover:-translate-y-1 hover:shadow-lg"
             >
-              <p className="text-3xl font-extrabold text-orange-600 sm:text-4xl">{stat.value}</p>
-              <p className="mt-2 text-sm font-semibold text-orange-950/70">{stat.label}</p>
+              <E k={`stat-${i}-value`} as="p" className="text-3xl font-extrabold text-orange-600 sm:text-4xl">{stat.value}</E>
+              <E k={`stat-${i}-label`} as="p" className="mt-2 text-sm font-semibold text-orange-950/70">{stat.label}</E>
             </Reveal>
           ))}
         </div>
@@ -86,8 +83,8 @@ export default function Cause() {
                 <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-white text-orange-600 shadow-sm">
                   {step.icon}
                 </div>
-                <h4 className="mt-5 text-lg font-bold text-orange-950">{step.title}</h4>
-                <p className="mt-2 text-sm leading-relaxed text-orange-950/70">{step.body}</p>
+                <E k={`step-${i}-title`} as="h4" className="mt-5 text-lg font-bold text-orange-950">{step.title}</E>
+                <E k={`step-${i}-body`} as="p" className="mt-2 text-sm leading-relaxed text-orange-950/70">{step.body}</E>
               </div>
             ))}
           </div>

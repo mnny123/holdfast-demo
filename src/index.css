@@ -108,6 +108,30 @@ section[id] {
 }
 
 /* ------------------------------------------------------------------ */
+/* Editable text (dev edit mode, see components/Editable.jsx)          */
+/* ------------------------------------------------------------------ */
+
+.editable-text {
+  outline: 2px dashed rgba(234, 88, 12, 0.45);
+  outline-offset: 3px;
+  border-radius: 4px;
+  cursor: text;
+}
+
+.editable-text:hover {
+  outline-color: rgba(234, 88, 12, 0.8);
+  background: rgba(255, 247, 237, 0.6);
+}
+
+.editable-text:focus {
+  outline: 2px solid #ea580c;
+  background: #fffbeb;
+  color: #431407;
+  /* Keeps gradient-clipped headlines readable while being edited */
+  -webkit-text-fill-color: #431407;
+}
+
+/* ------------------------------------------------------------------ */
 /* Reduced motion: keep everything readable, drop the movement         */
 /* ------------------------------------------------------------------ */
 

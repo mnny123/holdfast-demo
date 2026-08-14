@@ -1,4 +1,5 @@
 import Reveal from './Reveal'
+import E from './Editable'
 
 /**
  * Enquiry form section on the home page. This is a demo form: nothing is
@@ -17,21 +18,19 @@ export default function EnquirySection({ onSubmitted }) {
           {/* Why get in touch */}
           <Reveal>
             <p className="text-sm font-bold uppercase tracking-widest text-orange-600">Contact</p>
-            <h2 className="mt-3 text-3xl font-extrabold tracking-tight text-orange-950 sm:text-4xl">
+            <E k="contact-heading" as="h2" className="mt-3 text-3xl font-extrabold tracking-tight text-orange-950 sm:text-4xl">
               Talk to a human
-            </h2>
-            <p className="mt-5 leading-relaxed text-orange-950/70">
-              Want to stock our products in your store, partner on a recovery
-              program or just ask a question? Send us a note. Our small team
-              reads every message personally.
-            </p>
+            </E>
+            <E k="contact-intro" as="p" className="mt-5 leading-relaxed text-orange-950/70">
+              Want to stock our products in your store, partner on a recovery program or just ask a question? Send us a note. Our small team reads every message personally.
+            </E>
             {/* Response time promise */}
             <p className="mt-5 flex items-center gap-2 rounded-2xl bg-amber-50 p-4 text-sm font-semibold text-orange-950">
               <svg viewBox="0 0 24 24" className="h-5 w-5 shrink-0 text-orange-600" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                 <circle cx="12" cy="12" r="10" />
                 <path d="M12 6v6l4 2" />
               </svg>
-              We reply to every enquiry within two business days.
+              <E k="contact-promise">We reply to every enquiry within two business days.</E>
             </p>
             <ul className="mt-6 space-y-2 text-sm text-orange-950/70">
               <li>hello@holdfast.example (placeholder)</li>

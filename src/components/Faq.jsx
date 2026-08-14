@@ -1,5 +1,7 @@
 import { useEffect } from 'react'
 import Reveal from './Reveal'
+import E from './Editable'
+import { useEdit } from '../context/EditContext'
 
 // Placeholder FAQ content
 const FAQS = [
@@ -30,6 +32,7 @@ const FAQS = [
 ]
 
 export default function Faq() {
+  const { editMode } = useEdit()
   // FAQPage structured data, generated from the same list that renders the
   // accordion so the two can never drift apart
   useEffect(() => {
@@ -61,10 +64,17 @@ export default function Faq() {
         <div className="mt-12 space-y-4">
           {FAQS.map((item, i) => (
             <Reveal key={item.q} delay={i * 60}>
-              {/* Native <details> keeps the accordion fully keyboard accessible */}
-              <details className="group rounded-2xl border border-orange-100 bg-white shadow-sm open:shadow-md">
-                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 rounded-2xl px-6 py-5 font-bold text-orange-950 transition hover:text-orange-700 focus-visible:outline-2 focus-visible:outline-orange-600 [&::-webkit-details-marker]:hidden">
-                  {item.q}
+              {/* Native <details> keeps the accordion fully keyboard accessible.
+                  In edit mode every item is forced open and toggling is
+                  suppressed so the text can be clicked and retyped. */}
+              <details open={editMode || undefined} className="group rounded-2xl border border-orange-100 bg-white shadow-sm open:shadow-md">
+                <summary
+                  onClick={(e) => {
+                    if (editMode) e.preventDefault()
+                  }}
+                  className="flex cursor-pointer list-none items-center justify-between gap-4 rounded-2xl px-6 py-5 font-bold text-orange-950 transition hover:text-orange-700 focus-visible:outline-2 focus-visible:outline-orange-600 [&::-webkit-details-marker]:hidden"
+                >
+                  <E k={`faq-${i}-q`}>{item.q}</E>
                   <svg
                     viewBox="0 0 24 24"
                     className="h-5 w-5 shrink-0 text-orange-600 transition-transform duration-300 group-open:rotate-45"
@@ -77,7 +87,7 @@ export default function Faq() {
                     <path d="M12 5v14M5 12h14" />
                   </svg>
                 </summary>
-                <p className="px-6 pb-6 leading-relaxed text-orange-950/70">{item.a}</p>
+                <E k={`faq-${i}-a`} as="p" className="px-6 pb-6 leading-relaxed text-orange-950/70">{item.a}</E>
               </details>
             </Reveal>
           ))}

@@ -1,4 +1,5 @@
 import { useCart } from '../context/CartContext'
+import { useEdit } from '../context/EditContext'
 import { formatAUD } from '../data/products'
 import Modal from './Modal'
 
@@ -9,6 +10,7 @@ import Modal from './Modal'
  */
 export default function CheckoutModal({ open, onClose, onAttemptPay }) {
   const { items, total } = useCart()
+  const { text } = useEdit()
 
   const handleCardSubmit = (e) => {
     e.preventDefault() // never submit or store anything
@@ -39,7 +41,7 @@ export default function CheckoutModal({ open, onClose, onAttemptPay }) {
             {items.map(({ key, product, color, qty }) => (
               <li key={key} className="flex justify-between gap-3 text-sm">
                 <span className="text-orange-950/80">
-                  {product.name}{' '}
+                  {text(`product-${product.id}-name`, product.name)}{' '}
                   <span className="text-orange-950/50">
                     ({color.name}) × {qty}
                   </span>

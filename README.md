@@ -90,6 +90,29 @@ Exactly three products, each available in five colours:
   support, semantic HTML and ARIA labelling (all imagery is SVG with
   descriptive labels, the alt text equivalent).
 
+## Hidden site editor (dev tools)
+
+The word "dev" in the footer small print opens the site editor login.
+Signed-in editors get a floating toolbar. Switch on **Edit text**, click
+any outlined text on the page, retype it and click away to save. Clearing
+a text restores its original wording. Edited product names flow through to
+the cart and checkout too.
+
+Two modes:
+
+- **Local preview** (before Firebase is connected). No login exists and
+  edits save to the current browser only.
+- **Firebase mode**. Edits save to Firestore and appear for every visitor
+  live. Logins are Firebase email and password accounts, and only logins
+  on the owner's allowlist can save changes. The owner account (set in
+  `src/lib/firebaseConfig.js` and `firestore.rules`) gets a **Manage
+  logins** panel to create new email and password combos and grant or
+  revoke their editing power. Enforcement happens in Firestore security
+  rules, not just in the interface.
+
+To connect Firebase follow the numbered steps in
+`src/lib/firebaseConfig.js` (about 10 minutes, free tier is plenty).
+
 ## Writing style rule
 
 Site copy contains no em dashes and no Oxford commas. Keep it that way in

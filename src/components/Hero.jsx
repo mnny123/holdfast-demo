@@ -1,5 +1,6 @@
 import { BRAND } from '../data/products'
 import { LogoMark } from './Navbar'
+import E from './Editable'
 
 /**
  * Full-viewport hero with sunrise gradient, mission headline and the
@@ -33,24 +34,20 @@ export default function Hero({ onOpenDonate }) {
         </div>
 
         <p className="mb-4 rounded-full border border-orange-200 bg-white px-4 py-1.5 text-sm font-semibold text-orange-700 shadow-sm">
-          🌅 100% of profits fund addiction recovery
+          🌅 <E k="hero-badge">100% of profits fund addiction recovery</E>
         </p>
 
         {/* Placeholder brand name + headline */}
         <h1 className="text-4xl font-extrabold tracking-tight text-orange-950 sm:text-6xl">
-          Every purchase helps someone
-          <span className="block bg-gradient-to-r from-orange-600 to-amber-500 bg-clip-text text-transparent">
+          <E k="hero-headline">Every purchase helps someone</E>
+          <E k="hero-headline-accent" className="block bg-gradient-to-r from-orange-600 to-amber-500 bg-clip-text text-transparent">
             find their way back.
-          </span>
+          </E>
         </h1>
 
-        <p className="mt-6 max-w-2xl text-lg leading-relaxed text-orange-950/70">
-          {BRAND.name} makes stubby holders and water bottles printed with
-          recovery positive messages, sold right where it matters in liquor
-          stores and grocery stores across Australia. We take zero profit. Every
-          dollar left after costs funds recovery programs and support services
-          for people struggling with alcohol and drug addiction.
-        </p>
+        <E k="hero-sub" as="p" className="mt-6 max-w-2xl text-lg leading-relaxed text-orange-950/70">
+          {`${BRAND.name} makes stubby holders and water bottles printed with recovery positive messages, sold right where it matters in liquor stores and grocery stores across Australia. We take zero profit. Every dollar left after costs funds recovery programs and support services for people struggling with alcohol and drug addiction.`}
+        </E>
 
         <div className="mt-10 flex flex-col gap-4 sm:flex-row">
           <a

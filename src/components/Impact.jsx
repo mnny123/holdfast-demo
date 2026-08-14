@@ -1,5 +1,6 @@
 import Reveal from './Reveal'
 import { TESTIMONIALS } from '../data/products'
+import E from './Editable'
 
 // Where each dollar goes (placeholder percentages)
 const BREAKDOWN = [
@@ -14,14 +15,12 @@ export default function Impact() {
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <Reveal className="mx-auto max-w-3xl text-center">
           <p className="text-sm font-bold uppercase tracking-widest text-orange-600">Impact & Transparency</p>
-          <h2 className="mt-3 text-3xl font-extrabold tracking-tight text-orange-950 sm:text-4xl">
+          <E k="impact-heading" as="h2" className="mt-3 text-3xl font-extrabold tracking-tight text-orange-950 sm:text-4xl">
             Where every dollar goes
-          </h2>
-          <p className="mt-5 text-lg leading-relaxed text-orange-950/70">
-            No shareholders, no executive bonuses, no marketing spin. Once a
-            product is made and shipped, everything left over is donated. Here
-            is what happens to each dollar you spend with us.
-          </p>
+          </E>
+          <E k="impact-intro" as="p" className="mt-5 text-lg leading-relaxed text-orange-950/70">
+            No shareholders, no executive bonuses, no marketing spin. Once a product is made and shipped, everything left over is donated. Here is what happens to each dollar you spend with us.
+          </E>
         </Reveal>
 
         {/* Dollar breakdown bar (animates in on reveal via .grow-bar) */}
@@ -64,10 +63,10 @@ export default function Impact() {
               <svg viewBox="0 0 24 24" className="h-8 w-8 text-orange-300" fill="currentColor" aria-hidden="true">
                 <path d="M10 7H6a4 4 0 0 0-4 4v6h7v-6H5.5A2.5 2.5 0 0 1 8 8.5V7zm12 0h-4a4 4 0 0 0-4 4v6h7v-6h-3.5A2.5 2.5 0 0 1 20 8.5V7z" />
               </svg>
-              <blockquote className="mt-4 flex-1 leading-relaxed text-orange-950/80">{t.quote}</blockquote>
+              <E k={`testimonial-${i}-quote`} as="blockquote" className="mt-4 flex-1 leading-relaxed text-orange-950/80">{t.quote}</E>
               <footer className="mt-6">
-                <p className="font-bold text-orange-950">{t.name}</p>
-                <p className="text-xs text-orange-950/50">{t.detail}</p>
+                <E k={`testimonial-${i}-name`} as="p" className="font-bold text-orange-950">{t.name}</E>
+                <E k={`testimonial-${i}-detail`} as="p" className="text-xs text-orange-950/50">{t.detail}</E>
               </footer>
             </Reveal>
           ))}

@@ -1,5 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { CartProvider } from './context/CartContext'
+import { EditProvider } from './context/EditContext'
+import DevTools from './components/DevTools'
 import { BRAND, PRODUCTS, formatAUD } from './data/products'
 import { usePageMeta } from './hooks/usePageMeta'
 import Navbar from './components/Navbar'
@@ -174,6 +176,7 @@ export default function App() {
   }
 
   return (
+    <EditProvider>
     <CartProvider>
       <Navbar
         onOpenCart={() => setCartOpen(true)}
@@ -243,6 +246,8 @@ export default function App() {
       <NoticeModal open={notice !== null} onClose={() => setNotice(null)} variant={notice ?? 'payment'} />
       <Toast message={toast} />
       <StickyMobileCta onShop={browseProducts} onDonate={() => setDonateOpen(true)} />
+      <DevTools />
     </CartProvider>
+    </EditProvider>
   )
 }

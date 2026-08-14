@@ -1,8 +1,10 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { PRODUCTS, formatAUD } from '../data/products'
 import { useCart } from '../context/CartContext'
+import { useEdit } from '../context/EditContext'
 import ProductImage from './ProductImage'
 import Reveal from './Reveal'
+import E from './Editable'
 
 const AUTO_ROTATE_MS = 3000 // auto-advance interval
 const RESUME_AFTER_MS = 5000 // resume auto-rotation this long after the last interaction
@@ -20,6 +22,7 @@ const GLOW_RADIUS_PX = 520 // mouse distance at which the centre card's glow sta
  */
 export default function ProductCarousel({ showToast, onOpenProduct }) {
   const { addItem } = useCart()
+  const { editMode } = useEdit()
   const n = PRODUCTS.length
   const [active, setActive] = useState(0)
   const [hovering, setHovering] = useState(false)
@@ -39,7 +42,8 @@ export default function ProductCarousel({ showToast, onOpenProduct }) {
 
   useEffect(() => () => clearTimeout(interactTimer.current), [])
 
-  const paused = hovering || focused || interacting
+  // Edit mode freezes the wheel so text can be clicked and retyped
+  const paused = hovering || focused || interacting || editMode
 
   // Auto-rotate every 3 seconds while not paused
   useEffect(() => {
@@ -183,10 +187,10 @@ export default function ProductCarousel({ showToast, onOpenProduct }) {
                       tabIndex={isCenter ? 0 : -1}
                       aria-label={`View details for ${product.name}`}
                       onClick={() => {
-                        if (isCenter) onOpenProduct(product)
+                        if (isCenter && !editMode) onOpenProduct(product)
                       }}
                       onKeyDown={(e) => {
-                        if (isCenter && (e.key === 'Enter' || e.key === ' ')) {
+                        if (isCenter && !editMode && (e.key === 'Enter' || e.key === ' ')) {
                           e.preventDefault()
                           onOpenProduct(product)
                         }
@@ -212,8 +216,10 @@ export default function ProductCarousel({ showToast, onOpenProduct }) {
                       <div className="flex h-48 items-center justify-center sm:h-52">
                         <ProductImage product={product} />
                       </div>
-                      <h3 className="mt-4 text-center text-lg font-bold text-orange-950">{product.name}</h3>
-                      <p className="mt-1 text-center text-sm italic text-orange-950/60">“{product.slogan}”</p>
+                      <E k={`product-${product.id}-name`} as="h3" className="mt-4 text-center text-lg font-bold text-orange-950">{product.name}</E>
+                      <p className="mt-1 text-center text-sm italic text-orange-950/60">
+                        “<E k={`product-${product.id}-slogan`}>{product.slogan}</E>”
+                      </p>
                       <p className="mt-0.5 text-center text-xs text-orange-950/40">
                         {product.colors.length} colours available · tap for details
                       </p>

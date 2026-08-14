@@ -3,6 +3,7 @@ import { PRODUCTS, formatAUD } from '../data/products'
 import { useCart } from '../context/CartContext'
 import ProductImage from './ProductImage'
 import Breadcrumbs from './Breadcrumbs'
+import E from './Editable'
 
 /**
  * Dedicated product detail page (its own /product/<id> route).
@@ -73,20 +74,24 @@ export default function ProductPage({ product, onBack, showToast, onOpenProduct,
                 {product.badge}
               </span>
             )}
-            <h1 className="text-3xl font-extrabold tracking-tight text-orange-950 sm:text-4xl">
+            <E k={`product-${product.id}-name`} as="h1" className="text-3xl font-extrabold tracking-tight text-orange-950 sm:text-4xl">
               {product.name}
-            </h1>
-            <p className="mt-2 text-xl italic text-orange-950/70">“{product.slogan}”</p>
+            </E>
+            <p className="mt-2 text-xl italic text-orange-950/70">
+              “<E k={`product-${product.id}-slogan`}>{product.slogan}</E>”
+            </p>
             <p className="mt-4 text-3xl font-extrabold text-orange-600">{formatAUD(product.price)}</p>
 
-            <p className="mt-6 leading-relaxed text-orange-950/70">{product.description}</p>
+            <E k={`product-${product.id}-description`} as="p" className="mt-6 leading-relaxed text-orange-950/70">
+              {product.description}
+            </E>
 
             {/* Spec list (placeholder details) */}
             <dl className="mt-6 space-y-2 rounded-2xl bg-amber-50/70 p-5">
-              {product.specs.map((spec) => (
+              {product.specs.map((spec, i) => (
                 <div key={spec.label} className="flex gap-3 text-sm">
                   <dt className="w-28 shrink-0 font-bold text-orange-950">{spec.label}</dt>
-                  <dd className="text-orange-950/70">{spec.value}</dd>
+                  <E k={`product-${product.id}-spec-${i}`} as="dd" className="text-orange-950/70">{spec.value}</E>
                 </div>
               ))}
             </dl>
